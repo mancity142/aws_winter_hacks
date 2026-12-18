@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "model_version": "fc-0.3.0",
-  "dataset_version": "v1.0.0",
+  "dataset_version": "v1.0.1",
   "quantiles": [
     0.1,
     0.5,
@@ -33,236 +33,186 @@
     23,
     24
   ],
-  "n_origins": 8,
+  "n_origins": 6,
   "origins": [
-    "2026-12-03T00:00:00Z",
-    "2026-12-05T00:00:00Z",
-    "2026-12-07T00:00:00Z",
-    "2026-12-09T00:00:00Z",
-    "2026-12-11T00:00:00Z",
-    "2026-12-13T00:00:00Z",
-    "2026-12-15T00:00:00Z",
-    "2026-12-17T00:00:00Z"
+    "2026-12-03T11:00:00Z",
+    "2026-12-09T11:00:00Z",
+    "2026-12-11T11:00:00Z",
+    "2026-12-13T11:00:00Z",
+    "2026-12-15T11:00:00Z",
+    "2026-12-17T11:00:00Z"
   ],
-  "n_predictions": 1152,
+  "n_predictions": 864,
   "overall": {
     "model": {
-      "mae": 9.67,
-      "pinball": 2.991,
-      "coverage80": 0.7821
+      "mae": 32.52,
+      "pinball": 12.582,
+      "coverage80": 0.5162
     },
     "persistence": {
-      "mae": 34.24,
-      "pinball": 17.118
+      "mae": 51.1,
+      "pinball": 25.551
     },
     "climatology": {
-      "mae": 26.95,
-      "pinball": 13.476
+      "mae": 41.12,
+      "pinball": 20.558
     },
     "cams": {
-      "mae": 15.4,
-      "pinball": 7.7
+      "mae": 56.56,
+      "pinball": 28.281
     },
     "skill": {
-      "mae_vs_persistence_pct": 71.76,
-      "mae_vs_climatology_pct": 64.12,
-      "mae_vs_cams_pct": 37.21,
-      "pinball_vs_persistence_pct": 82.53,
-      "pinball_vs_climatology_pct": 77.8,
-      "pinball_vs_cams_pct": 61.16
+      "mae_vs_persistence_pct": 36.36,
+      "mae_vs_climatology_pct": 20.91,
+      "mae_vs_cams_pct": 42.5,
+      "pinball_vs_persistence_pct": 50.76,
+      "pinball_vs_climatology_pct": 38.8,
+      "pinball_vs_cams_pct": 55.51
     },
     "beats_all_baselines": true
   },
   "per_origin": [
     {
-      "origin": "2026-12-03T00:00:00Z",
-      "train_rows": 212616,
+      "origin": "2026-12-03T11:00:00Z",
+      "train_rows": 196722,
       "test_rows": 144,
       "model": {
-        "mae": 9.48,
-        "pinball": 2.892,
-        "coverage80": 0.7847
+        "mae": 13.6,
+        "pinball": 4.321,
+        "coverage80": 0.8472
       },
       "baselines": {
         "persistence": {
-          "mae": 27.74,
-          "pinball": 13.869
+          "mae": 28.71,
+          "pinball": 14.357
         },
         "climatology": {
-          "mae": 48.2,
-          "pinball": 24.1
+          "mae": 28.04,
+          "pinball": 14.021
         },
         "cams": {
-          "mae": 18.04,
-          "pinball": 9.02
+          "mae": 30.56,
+          "pinball": 15.281
         }
       }
     },
     {
-      "origin": "2026-12-05T00:00:00Z",
-      "train_rows": 219528,
+      "origin": "2026-12-09T11:00:00Z",
+      "train_rows": 214326,
       "test_rows": 144,
       "model": {
-        "mae": 10.46,
-        "pinball": 3.31,
-        "coverage80": 0.7292
+        "mae": 40.88,
+        "pinball": 16.095,
+        "coverage80": 0.4097
       },
       "baselines": {
         "persistence": {
-          "mae": 18.53,
-          "pinball": 9.265
+          "mae": 66.94,
+          "pinball": 33.47
         },
         "climatology": {
-          "mae": 35.23,
-          "pinball": 17.615
+          "mae": 33.67,
+          "pinball": 16.833
         },
         "cams": {
-          "mae": 15.85,
-          "pinball": 7.926
+          "mae": 64.79,
+          "pinball": 32.396
         }
       }
     },
     {
-      "origin": "2026-12-07T00:00:00Z",
-      "train_rows": 226440,
+      "origin": "2026-12-11T11:00:00Z",
+      "train_rows": 221238,
       "test_rows": 144,
       "model": {
-        "mae": 10.25,
-        "pinball": 3.169,
-        "coverage80": 0.7292
+        "mae": 42.63,
+        "pinball": 17.444,
+        "coverage80": 0.4583
       },
       "baselines": {
         "persistence": {
-          "mae": 44.1,
-          "pinball": 22.048
+          "mae": 65.14,
+          "pinball": 32.57
         },
         "climatology": {
-          "mae": 39.54,
-          "pinball": 19.772
+          "mae": 64.8,
+          "pinball": 32.401
         },
         "cams": {
-          "mae": 19.46,
-          "pinball": 9.728
+          "mae": 63.38,
+          "pinball": 31.689
         }
       }
     },
     {
-      "origin": "2026-12-09T00:00:00Z",
-      "train_rows": 233352,
+      "origin": "2026-12-13T11:00:00Z",
+      "train_rows": 228150,
       "test_rows": 144,
       "model": {
-        "mae": 8.3,
-        "pinball": 2.725,
-        "coverage80": 0.7986
+        "mae": 31.51,
+        "pinball": 14.381,
+        "coverage80": 0.25
       },
       "baselines": {
         "persistence": {
-          "mae": 31.7,
-          "pinball": 15.851
+          "mae": 38.56,
+          "pinball": 19.278
         },
         "climatology": {
-          "mae": 23.35,
-          "pinball": 11.675
+          "mae": 26.7,
+          "pinball": 13.349
         },
         "cams": {
-          "mae": 15.41,
-          "pinball": 7.704
+          "mae": 55.06,
+          "pinball": 27.532
         }
       }
     },
     {
-      "origin": "2026-12-11T00:00:00Z",
-      "train_rows": 240264,
+      "origin": "2026-12-15T11:00:00Z",
+      "train_rows": 235062,
       "test_rows": 144,
       "model": {
-        "mae": 11.63,
-        "pinball": 3.321,
-        "coverage80": 0.8056
+        "mae": 38.14,
+        "pinball": 14.716,
+        "coverage80": 0.4375
       },
       "baselines": {
         "persistence": {
-          "mae": 50.42,
-          "pinball": 25.21
+          "mae": 79.69,
+          "pinball": 39.846
         },
         "climatology": {
-          "mae": 12.69,
-          "pinball": 6.343
+          "mae": 59.59,
+          "pinball": 29.794
         },
         "cams": {
-          "mae": 12.45,
-          "pinball": 6.226
+          "mae": 67.6,
+          "pinball": 33.802
         }
       }
     },
     {
-      "origin": "2026-12-13T00:00:00Z",
-      "train_rows": 247176,
+      "origin": "2026-12-17T11:00:00Z",
+      "train_rows": 241974,
       "test_rows": 144,
       "model": {
-        "mae": 7.57,
-        "pinball": 2.455,
-        "coverage80": 0.8889
-      },
-      "baselines": {
-        "persistence": {
-          "mae": 26.94,
-          "pinball": 13.469
-        },
-        "climatology": {
-          "mae": 21.15,
-          "pinball": 10.577
-        },
-        "cams": {
-          "mae": 13.5,
-          "pinball": 6.748
-        }
-      }
-    },
-    {
-      "origin": "2026-12-15T00:00:00Z",
-      "train_rows": 254088,
-      "test_rows": 144,
-      "model": {
-        "mae": 10.61,
-        "pinball": 3.306,
+        "mae": 28.34,
+        "pinball": 8.532,
         "coverage80": 0.6944
       },
       "baselines": {
         "persistence": {
-          "mae": 26.85,
-          "pinball": 13.425
+          "mae": 27.57,
+          "pinball": 13.783
         },
         "climatology": {
-          "mae": 12.47,
-          "pinball": 6.235
+          "mae": 33.9,
+          "pinball": 16.949
         },
         "cams": {
-          "mae": 13.67,
-          "pinball": 6.837
-        }
-      }
-    },
-    {
-      "origin": "2026-12-17T00:00:00Z",
-      "train_rows": 261000,
-      "test_rows": 144,
-      "model": {
-        "mae": 9.09,
-        "pinball": 2.749,
-        "coverage80": 0.8264
-      },
-      "baselines": {
-        "persistence": {
-          "mae": 47.61,
-          "pinball": 23.806
-        },
-        "climatology": {
-          "mae": 22.98,
-          "pinball": 11.491
-        },
-        "cams": {
-          "mae": 14.83,
-          "pinball": 7.414
+          "mae": 57.97,
+          "pinball": 28.983
         }
       }
     }
@@ -270,226 +220,227 @@
   "per_horizon": [
     {
       "horizon_h": 1,
-      "n": 48,
-      "model_mae": 8.41,
-      "persistence_mae": 20.73,
-      "climatology_mae": 31.76,
-      "cams_mae": 15.47,
-      "model_pinball": 2.544
+      "n": 36,
+      "model_mae": 17.13,
+      "persistence_mae": 12.71,
+      "climatology_mae": 26.74,
+      "cams_mae": 24.88,
+      "model_pinball": 5.572
     },
     {
       "horizon_h": 2,
-      "n": 48,
-      "model_mae": 10.96,
-      "persistence_mae": 28.72,
-      "climatology_mae": 23.35,
-      "cams_mae": 17.01,
-      "model_pinball": 3.3
+      "n": 36,
+      "model_mae": 21.34,
+      "persistence_mae": 20.28,
+      "climatology_mae": 30.81,
+      "cams_mae": 26.8,
+      "model_pinball": 6.844
     },
     {
       "horizon_h": 3,
-      "n": 48,
-      "model_mae": 8.81,
-      "persistence_mae": 30.51,
-      "climatology_mae": 21.62,
-      "cams_mae": 17.48,
-      "model_pinball": 2.793
+      "n": 36,
+      "model_mae": 26.97,
+      "persistence_mae": 35.38,
+      "climatology_mae": 36.9,
+      "cams_mae": 35.86,
+      "model_pinball": 9.639
     },
     {
       "horizon_h": 4,
-      "n": 48,
-      "model_mae": 8.88,
-      "persistence_mae": 29.95,
-      "climatology_mae": 21.35,
-      "cams_mae": 16.79,
-      "model_pinball": 2.722
+      "n": 36,
+      "model_mae": 28.65,
+      "persistence_mae": 50.84,
+      "climatology_mae": 43.57,
+      "cams_mae": 49.78,
+      "model_pinball": 11.961
     },
     {
       "horizon_h": 5,
-      "n": 48,
-      "model_mae": 9.06,
-      "persistence_mae": 34.5,
-      "climatology_mae": 24.08,
-      "cams_mae": 15.55,
-      "model_pinball": 2.78
+      "n": 36,
+      "model_mae": 36.88,
+      "persistence_mae": 67.09,
+      "climatology_mae": 52.29,
+      "cams_mae": 64.65,
+      "model_pinball": 15.333
     },
     {
       "horizon_h": 6,
-      "n": 48,
-      "model_mae": 8.15,
-      "persistence_mae": 32.88,
-      "climatology_mae": 28.02,
-      "cams_mae": 12.73,
-      "model_pinball": 2.47
+      "n": 36,
+      "model_mae": 43.26,
+      "persistence_mae": 76.6,
+      "climatology_mae": 57.02,
+      "cams_mae": 72.14,
+      "model_pinball": 18.465
     },
     {
       "horizon_h": 7,
-      "n": 48,
-      "model_mae": 8.02,
-      "persistence_mae": 34.04,
-      "climatology_mae": 21.17,
-      "cams_mae": 9.75,
-      "model_pinball": 2.598
+      "n": 36,
+      "model_mae": 44.58,
+      "persistence_mae": 79.18,
+      "climatology_mae": 59.07,
+      "cams_mae": 76.89,
+      "model_pinball": 19.422
     },
     {
       "horizon_h": 8,
-      "n": 48,
-      "model_mae": 9.15,
-      "persistence_mae": 31.83,
-      "climatology_mae": 26.78,
-      "cams_mae": 11.14,
-      "model_pinball": 2.959
+      "n": 36,
+      "model_mae": 50.31,
+      "persistence_mae": 86.93,
+      "climatology_mae": 61.47,
+      "cams_mae": 88.99,
+      "model_pinball": 21.759
     },
     {
       "horizon_h": 9,
-      "n": 48,
-      "model_mae": 10.17,
-      "persistence_mae": 28.81,
-      "climatology_mae": 25.78,
-      "cams_mae": 12.01,
-      "model_pinball": 3.083
+      "n": 36,
+      "model_mae": 44.91,
+      "persistence_mae": 79.92,
+      "climatology_mae": 55.95,
+      "cams_mae": 84.57,
+      "model_pinball": 19.578
     },
     {
       "horizon_h": 10,
-      "n": 48,
-      "model_mae": 9.3,
-      "persistence_mae": 37.18,
-      "climatology_mae": 19.8,
-      "cams_mae": 9.66,
-      "model_pinball": 2.934
+      "n": 36,
+      "model_mae": 52.55,
+      "persistence_mae": 79.89,
+      "climatology_mae": 60.64,
+      "cams_mae": 85.85,
+      "model_pinball": 20.762
     },
     {
       "horizon_h": 11,
-      "n": 48,
-      "model_mae": 9.97,
-      "persistence_mae": 36.71,
-      "climatology_mae": 23.84,
-      "cams_mae": 10.17,
-      "model_pinball": 3.038
+      "n": 36,
+      "model_mae": 47.42,
+      "persistence_mae": 65.01,
+      "climatology_mae": 49.55,
+      "cams_mae": 71.74,
+      "model_pinball": 18.424
     },
     {
       "horizon_h": 12,
-      "n": 48,
-      "model_mae": 9.29,
-      "persistence_mae": 35.41,
-      "climatology_mae": 22.85,
-      "cams_mae": 10.64,
-      "model_pinball": 3.123
+      "n": 36,
+      "model_mae": 47.96,
+      "persistence_mae": 57.63,
+      "climatology_mae": 40.6,
+      "cams_mae": 61.58,
+      "model_pinball": 17.574
     },
     {
       "horizon_h": 13,
-      "n": 48,
-      "model_mae": 8.9,
-      "persistence_mae": 35.48,
-      "climatology_mae": 25.51,
-      "cams_mae": 16.37,
-      "model_pinball": 2.708
+      "n": 36,
+      "model_mae": 39.57,
+      "persistence_mae": 49.93,
+      "climatology_mae": 36.81,
+      "cams_mae": 53.05,
+      "model_pinball": 13.542
     },
     {
       "horizon_h": 14,
-      "n": 48,
-      "model_mae": 9.25,
-      "persistence_mae": 35.62,
-      "climatology_mae": 25.36,
-      "cams_mae": 17.25,
-      "model_pinball": 3.051
+      "n": 36,
+      "model_mae": 29.88,
+      "persistence_mae": 47.68,
+      "climatology_mae": 39.44,
+      "cams_mae": 46.86,
+      "model_pinball": 11.024
     },
     {
       "horizon_h": 15,
-      "n": 48,
-      "model_mae": 10.84,
-      "persistence_mae": 39.78,
-      "climatology_mae": 30.0,
-      "cams_mae": 21.34,
-      "model_pinball": 3.257
+      "n": 36,
+      "model_mae": 31.66,
+      "persistence_mae": 47.76,
+      "climatology_mae": 39.92,
+      "cams_mae": 44.63,
+      "model_pinball": 12.362
     },
     {
       "horizon_h": 16,
-      "n": 48,
-      "model_mae": 9.49,
-      "persistence_mae": 41.84,
-      "climatology_mae": 28.63,
-      "cams_mae": 22.01,
-      "model_pinball": 3.036
+      "n": 36,
+      "model_mae": 27.08,
+      "persistence_mae": 50.76,
+      "climatology_mae": 41.09,
+      "cams_mae": 44.29,
+      "model_pinball": 10.189
     },
     {
       "horizon_h": 17,
-      "n": 48,
-      "model_mae": 9.74,
-      "persistence_mae": 44.45,
-      "climatology_mae": 28.27,
-      "cams_mae": 22.45,
-      "model_pinball": 3.083
+      "n": 36,
+      "model_mae": 34.32,
+      "persistence_mae": 57.44,
+      "climatology_mae": 46.33,
+      "cams_mae": 55.85,
+      "model_pinball": 13.13
     },
     {
       "horizon_h": 18,
-      "n": 48,
-      "model_mae": 10.75,
-      "persistence_mae": 48.78,
-      "climatology_mae": 35.11,
-      "cams_mae": 20.78,
-      "model_pinball": 3.252
+      "n": 36,
+      "model_mae": 31.44,
+      "persistence_mae": 54.08,
+      "climatology_mae": 44.64,
+      "cams_mae": 61.44,
+      "model_pinball": 11.544
     },
     {
       "horizon_h": 19,
-      "n": 48,
-      "model_mae": 11.71,
-      "persistence_mae": 40.13,
-      "climatology_mae": 29.38,
-      "cams_mae": 20.55,
-      "model_pinball": 3.423
+      "n": 36,
+      "model_mae": 20.89,
+      "persistence_mae": 41.32,
+      "climatology_mae": 33.74,
+      "cams_mae": 58.4,
+      "model_pinball": 8.606
     },
     {
       "horizon_h": 20,
-      "n": 48,
-      "model_mae": 9.22,
-      "persistence_mae": 33.25,
-      "climatology_mae": 30.02,
-      "cams_mae": 17.85,
-      "model_pinball": 2.756
+      "n": 36,
+      "model_mae": 19.16,
+      "persistence_mae": 35.49,
+      "climatology_mae": 30.97,
+      "cams_mae": 49.72,
+      "model_pinball": 7.528
     },
     {
       "horizon_h": 21,
-      "n": 48,
-      "model_mae": 11.31,
-      "persistence_mae": 27.85,
-      "climatology_mae": 28.86,
-      "cams_mae": 12.38,
-      "model_pinball": 3.201
+      "n": 36,
+      "model_mae": 18.2,
+      "persistence_mae": 29.85,
+      "climatology_mae": 24.91,
+      "cams_mae": 53.35,
+      "model_pinball": 6.736
     },
     {
       "horizon_h": 22,
-      "n": 48,
-      "model_mae": 10.24,
-      "persistence_mae": 31.02,
-      "climatology_mae": 31.81,
-      "cams_mae": 13.56,
-      "model_pinball": 3.16
+      "n": 36,
+      "model_mae": 18.88,
+      "persistence_mae": 30.41,
+      "climatology_mae": 23.38,
+      "cams_mae": 51.83,
+      "model_pinball": 6.272
     },
     {
       "horizon_h": 23,
-      "n": 48,
-      "model_mae": 11.27,
-      "persistence_mae": 29.93,
-      "climatology_mae": 33.49,
-      "cams_mae": 14.31,
-      "model_pinball": 3.615
+      "n": 36,
+      "model_mae": 24.08,
+      "persistence_mae": 35.21,
+      "climatology_mae": 25.1,
+      "cams_mae": 51.79,
+      "model_pinball": 7.963
     },
     {
       "horizon_h": 24,
-      "n": 48,
-      "model_mae": 9.28,
-      "persistence_mae": 32.26,
-      "climatology_mae": 30.01,
-      "cams_mae": 12.35,
-      "model_pinball": 2.89
+      "n": 36,
+      "model_mae": 23.3,
+      "persistence_mae": 35.05,
+      "climatology_mae": 25.84,
+      "cams_mae": 42.51,
+      "model_pinball": 7.73
     }
   ],
   "training": {
-    "rows": 264456,
+    "rows": 245430,
     "target_start": "2026-10-02T01:00:00Z",
-    "target_end": "2026-12-18T00:00:00Z",
+    "target_end": "2026-12-18T11:00:00Z",
     "model_dir": "ml/models/fc-0.3.0"
   },
-  "estimates_rows": 11238
+  "estimates_rows": 10398,
+  "dataset_source": "live"
 }

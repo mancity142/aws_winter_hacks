@@ -65,6 +65,30 @@ class NightlySettings:
     rounds: int = 120
 
 
+def _read_manifest(dataset_dir: str | Path) -> dict[str, Any]:
+    """Return the dataset manifest when present, else an empty dict."""
+    path = Path(dataset_dir) / "manifest.json"
+    if not path.exists():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def dataset_version_from_dir(dataset_dir: str | Path) -> str | None:
+    """Read the dataset version from manifest.json, then from the folder name."""
+    manifest = _read_manifest(dataset_dir)
+    version = manifest.get("dataset_version")
+    if version:
+        return str(version)
+    name = Path(dataset_dir).name
+    if name.startswith("dataset_version="):
+        return name.split("=", 1)[1] or None
+    return None
+
+
 def collect_eval_metrics(
     calibration_payload: dict[str, Any],
     backtest_report: dict[str, Any],
@@ -231,6 +255,7 @@ def _write_local_artifacts(
     settings: NightlySettings,
     run_date: str,
     items: list[dict[str, Any]],
+    dataset_source: str | None = None,
 ) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "loso_calibration.json").write_text(
@@ -244,6 +269,7 @@ def _write_local_artifacts(
         "model_version": settings.model_version,
         "estimate_model_version": settings.estimate_model_version,
         "dataset_version": settings.dataset_version,
+        "dataset_source": dataset_source,
         "correlation_id": settings.correlation_id,
         "metrics": {
             metric["name"]: {"value": metric["value"], "unit": metric["unit"]}
@@ -265,6 +291,7 @@ def run_local_nightly(
     metrics_out: str | Path | None = None,
 ) -> dict[str, Any]:
     """Offline nightly run from a local versioned dataset directory."""
+    manifest = _read_manifest(dataset_dir)
     frames = load_dataset(dataset_dir)
     out = Path(output_dir)
     model_dir = out / "models" / settings.model_version
@@ -278,7 +305,9 @@ def run_local_nightly(
         settings.dataset_version,
         settings.estimate_model_version,
     )
-    _write_local_artifacts(out, result, settings, run_date, items)
+    _write_local_artifacts(
+        out, result, settings, run_date, items, dataset_source=manifest.get("source")
+    )
     if metrics_out is not None:
         destination = Path(metrics_out)
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -381,6 +410,7 @@ def run_aws_nightly(
         settings.dataset_version,
         work / "dataset",
     )
+    manifest = _read_manifest(dataset_dir)
     city = CityConfig.load(os.environ.get("CITY_CONFIG"))
     model_dir = work / "models" / settings.model_version
     result = run_evaluation(city, load_dataset(dataset_dir), settings, model_dir)
@@ -402,6 +432,7 @@ def run_aws_nightly(
         "model_version": settings.model_version,
         "estimate_model_version": settings.estimate_model_version,
         "dataset_version": settings.dataset_version,
+        "dataset_source": manifest.get("source"),
         "correlation_id": settings.correlation_id,
         "metrics": {
             metric["name"]: {"value": metric["value"], "unit": metric["unit"]}
@@ -474,12 +505,22 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     city = CityConfig.load(args.city_config)
     base = settings_from_env()
+    dataset_version = (
+        args.dataset_version
+        or dataset_version_from_dir(args.dataset_dir)
+        or base.dataset_version
+    )
+    correlation_id = (
+        args.correlation_id
+        or os.environ.get("CORRELATION_ID")
+        or f"nightly-{dataset_version}"
+    )
     settings = NightlySettings(
         **{
             **asdict(base),
-            "dataset_version": args.dataset_version or base.dataset_version,
+            "dataset_version": dataset_version,
             "model_version": args.model_version or base.model_version,
-            "correlation_id": args.correlation_id or base.correlation_id,
+            "correlation_id": correlation_id,
             "run_date": args.run_date or base.run_date,
             "backtest_origins": args.origins or base.backtest_origins,
             "backtest_step_days": args.step_days or base.backtest_step_days,

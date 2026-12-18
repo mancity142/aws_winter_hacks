@@ -49,6 +49,7 @@ def main(argv: list[str] | None = None) -> int:
         dataset_version=manifest["dataset_version"],
         step_hours=args.step_hours,
     )
+    payload["dataset_source"] = manifest.get("source")
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

@@ -40,6 +40,7 @@ def main(argv: list[str] | None = None) -> int:
         dataset_version=manifest["dataset_version"],
         step_hours=args.step_hours,
     )
+    payload["dataset_source"] = manifest.get("source")
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / "loso_calibration.json"

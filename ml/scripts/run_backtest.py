@@ -92,6 +92,7 @@ def main(argv: list[str] | None = None) -> int:
         "model_dir": model_label,
     }
     report["estimates_rows"] = int(len(estimates))
+    report["dataset_source"] = manifest.get("source")
     out_dir.mkdir(parents=True, exist_ok=True)
     report_path = out_dir / "forecast_backtest.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
