@@ -1,4 +1,6 @@
 # Clear Air Window nightly MLOps job (Member B, deliverable B5)
+# Also used as the custom image for the SageMaker AI training stretch job,
+# which overrides the entrypoint with: python -m jobs.train
 # Build:  docker build -t airwindow-nightly ml
 # Run:    docker run --rm -e DATASET_BUCKET=... -e MODELS_BUCKET=... -e DYNAMO_TABLE=AirWindow airwindow-nightly
 FROM python:3.12-slim
@@ -21,8 +23,10 @@ COPY lambdas ./lambdas
 COPY configs ./configs
 RUN pip install --no-cache-dir --no-deps .
 
-# Drop privileges for the task
-RUN useradd --create-home --uid 10001 nightly
+# Drop privileges for the task. /opt/ml paths satisfy SageMaker training mounts.
+RUN useradd --create-home --uid 10001 nightly \
+    && mkdir -p /opt/ml/input/data /opt/ml/model /opt/ml/output/data \
+    && chown -R nightly:nightly /opt/ml
 USER nightly
 
 CMD ["python", "-m", "jobs.nightly", "--mode", "aws"]
