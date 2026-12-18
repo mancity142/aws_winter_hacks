@@ -17,7 +17,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["airwindow_ml*"]
+include = ["airwindow_ml*", "jobs*", "lambdas*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
