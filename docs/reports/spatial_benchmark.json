@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "v1.0.0",
+  "model_version": "est-0.4.0",
+  "config": {
+    "step_hours": 6,
+    "max_age_min": 240,
+    "samples": 2460,
+    "stations": 10,
+    "metric": "error = predicted - observed at the held-out station"
+  },
+  "methods": {
+    "nearest_station": {
+      "n": 2460,
+      "mae": 10.9,
+      "rmse": 16.18,
+      "bias": -0.98,
+      "mean_latency_ms": 0.0008,
+      "p95_latency_ms": 0.0012
+    },
+    "idw_time_aligned": {
+      "n": 2460,
+      "mae": 7.63,
+      "rmse": 11.16,
+      "bias": -0.32,
+      "mean_latency_ms": 0.4346,
+      "p95_latency_ms": 0.7937
+    },
+    "ordinary_kriging": {
+      "n": 2460,
+      "mae": 7.41,
+      "rmse": 11.1,
+      "bias": 0.07,
+      "mean_latency_ms": 1.0998,
+      "p95_latency_ms": 1.7699
+    },
+    "gaussian_process": {
+      "n": 2460,
+      "mae": 7.48,
+      "rmse": 10.98,
+      "bias": -0.03,
+      "mean_latency_ms": 1.1884,
+      "p95_latency_ms": 1.908
+    }
+  },
+  "comparison": {
+    "idw_vs_kriging_mae_delta_pct": -2.88,
+    "idw_vs_gp_mae_delta_pct": -1.97,
+    "idw_vs_nearest_mae_delta_pct": 42.86,
+    "ordinary_kriging_latency_vs_idw_ratio": 2.5,
+    "gaussian_process_latency_vs_idw_ratio": 2.7,
+    "note": "delta_pct = 100 * (other_mae - idw_mae) / idw_mae; positive means the other method has higher error than IDW"
+  },
+  "tradeoff_summary": "Time-aligned IDW is the serving estimator because it is the fastest and stays within a small accuracy margin of Kriging and the Gaussian Process."
+}
