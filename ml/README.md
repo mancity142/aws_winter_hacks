@@ -87,6 +87,39 @@ from `docs/reports/loso_calibration.json`, `forecast_backtest.json`,
 `spatial_benchmark.json`, `nightly_metrics.json` and `calibration_plot.png`. All
 committed metrics come from the offline synthetic pilot and are labelled as such.
 
+## Stretch: managed SageMaker AI training job
+
+The stretch item runs quantile-forecaster training as a managed SageMaker AI
+training job. It uses the same image as the nightly job with the custom
+entrypoint `python -m jobs.train`, reads the versioned dataset channel from S3,
+and writes `model.tar.gz` plus metrics to the SageMaker output prefix. The
+launcher then promotes the model files to `models/<model_version>/` so the
+forecast Lambda loads the managed-training model without any change.
+
+```bash
+# 1. Deploy the execution role stack (needs the raw and models buckets)
+aws cloudformation deploy --template-file ml/infra/sagemaker-stack.yaml \
+  --stack-name airwindow-b-sagemaker-dev \
+  --parameter-overrides Environment=dev DatasetBucket=<raw-bucket> ModelsBucket=<models-bucket> \
+  --capabilities CAPABILITY_IAM
+
+# 2. Print the create_training_job request without AWS calls
+.venv/Scripts/python.exe ml/scripts/run_sagemaker_training.py --dry-run
+
+# 3. Submit, wait and promote the model artifacts
+SAGEMAKER_ROLE_ARN=... NIGHTLY_IMAGE_URI=... DATASET_BUCKET=... MODELS_BUCKET=... \
+  .venv/Scripts/python.exe ml/scripts/run_sagemaker_training.py --dataset-version v1.0.0
+
+# 4. Local entrypoint (same code path as the job container)
+.venv/Scripts/python.exe -m jobs.train --dataset-dir ml/data/dataset_version=v1.0.0 \
+  --model-dir ml/artifacts/local/sagemaker/model \
+  --metrics-dir ml/artifacts/local/sagemaker/metrics
+```
+
+The job request, polling, failure handling, artifact promotion and training
+entrypoint are tested offline with fake SageMaker and S3 clients. The real job
+was not submitted from this workspace because it has no AWS credentials.
+
 ## Data notes
 
 - Source attribution: OpenAQ v3 (CC BY 4.0), Open-Meteo weather and CAMS air
