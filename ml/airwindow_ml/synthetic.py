@@ -38,10 +38,10 @@ def spatial_factor(lat: float, lon: float) -> float:
     """Smooth spatial multiplier around the Delhi centroid."""
     return float(
         1.0
-        + 0.020 * (lat - 28.61)
-        - 0.014 * (lon - 77.21)
-        + 0.05 * np.sin(0.9 * (lat - 28.6))
-        + 0.04 * np.cos(1.1 * (lon - 77.2))
+        + 0.11 * (lat - 28.61)
+        - 0.09 * (lon - 77.21)
+        + 0.09 * np.sin(1.6 * (lat - 28.6))
+        + 0.07 * np.cos(1.9 * (lon - 77.2))
     )
 
 
@@ -83,11 +83,11 @@ def _latent_field(ts: pd.DatetimeIndex, utc_offset: float, rng: np.random.Genera
 
 
 def _missing_mask(n: int, rng: np.random.Generator) -> np.ndarray:
-    missing = rng.random(n) < 0.035
+    missing = rng.random(n) < 0.03
     idx = 0
     while idx < n:
         if rng.random() < 0.03:
-            length = int(rng.integers(2, 9))
+            length = int(rng.integers(3, 13))
             missing[idx : idx + length] = True
             idx += length
         else:
@@ -112,9 +112,9 @@ def generate_synthetic_dataset(
 
     reading_frames: list[pd.DataFrame] = []
     for station in city.stations:
-        factor = spatial_factor(station.lat, station.lon) * (1.0 + rng.normal(0.0, 0.025))
-        bias = rng.normal(0.0, 6.0)
-        noise = rng.normal(0.0, 6.0 + 0.04 * latent)
+        factor = spatial_factor(station.lat, station.lon) * (1.0 + rng.normal(0.0, 0.02))
+        bias = rng.normal(0.0, 4.0)
+        noise = rng.normal(0.0, 4.0 + 0.025 * latent)
         values = np.maximum(3.0, latent * factor + bias + noise)
         missing = _missing_mask(n, rng)
 

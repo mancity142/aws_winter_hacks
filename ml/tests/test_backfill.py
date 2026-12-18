@@ -28,10 +28,18 @@ def test_pilot_city_config_loads():
 
 def test_spatial_factor_is_smooth_and_centred():
     assert spatial_factor(28.61, 77.21) == pytest.approx(
-        1.0 + 0.05 * math.sin(0.9 * 0.01) + 0.04 * math.cos(1.1 * 0.01)
+        1.0
+        + 0.11 * 0.0
+        - 0.09 * 0.0
+        + 0.09 * math.sin(1.6 * 0.01)
+        + 0.07 * math.cos(1.9 * 0.01)
     )
-    assert 0.90 < spatial_factor(28.4595, 77.0266) < 1.10
-    assert 0.90 < spatial_factor(28.7325, 77.111) < 1.10
+    assert 0.85 < spatial_factor(28.4595, 77.0266) < 1.25
+    assert 0.85 < spatial_factor(28.7325, 77.111) < 1.25
+    # the field has a real urban gradient: stations must not all read the same value
+    values = {round(spatial_factor(lat, lon), 3) for lat, lon in
+              [(28.6289, 77.2405), (28.4595, 77.0266), (28.7325, 77.111), (28.535, 77.28)]}
+    assert len(values) == 4
 
 
 def test_synthetic_dataset_is_deterministic(city):
