@@ -109,7 +109,7 @@ class OpenAQClient:
         return self._parse_location(results[0])
 
     def find_pm25_locations(
-        self, lat: float, lon: float, radius_m: int = 50000, limit: int = 100
+        self, lat: float, lon: float, radius_m: int = 25000, limit: int = 100
     ) -> list[dict[str, Any]]:
         payload = self._get(
             "/locations",
