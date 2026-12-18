@@ -38,7 +38,7 @@
       "lat": 28.564,
       "lon": 77.187,
       "source": "openaq",
-      "openaq_location_id": null,
+      "openaq_location_id": 17,
       "cpcb_station_code": "DL003"
     },
     {
@@ -47,7 +47,7 @@
       "lat": 28.5921,
       "lon": 77.046,
       "source": "openaq",
-      "openaq_location_id": null,
+      "openaq_location_id": 6931,
       "cpcb_station_code": "DL004"
     },
     {
@@ -74,7 +74,7 @@
       "lat": 28.67,
       "lon": 77.165,
       "source": "openaq",
-      "openaq_location_id": null,
+      "openaq_location_id": 50,
       "cpcb_station_code": "DL007"
     },
     {
@@ -101,7 +101,7 @@
       "lat": 28.4595,
       "lon": 77.0266,
       "source": "openaq",
-      "openaq_location_id": null,
+      "openaq_location_id": 10825,
       "cpcb_station_code": "HR001"
     }
   ],

@@ -26,6 +26,15 @@ def test_pilot_city_config_loads():
         city.station("missing")
 
 
+def test_pilot_city_config_pins_live_openaq_locations():
+    city = CityConfig.load()
+    assert city.station("DL-RK-PURAM").openaq_location_id == 17
+    assert city.station("DL-DWARKA").openaq_location_id == 6931
+    assert city.station("DL-PUNJABI-BAGH").openaq_location_id == 50
+    assert city.station("GUR-GURUGRAM").openaq_location_id == 10825
+    assert city.station("DL-ANAND-VIHAR").openaq_location_id is None
+
+
 def test_spatial_factor_is_smooth_and_centred():
     assert spatial_factor(28.61, 77.21) == pytest.approx(
         1.0
