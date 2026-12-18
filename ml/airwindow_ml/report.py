@@ -47,14 +47,20 @@ def build_eval_report(reports_dir: str | Path) -> str:
     bench = _load(reports, "spatial_benchmark.json")
     nightly = _load(reports, "nightly_metrics.json")
 
-    dataset_version = loso.get("dataset_version") or "v1.0.0"
-    dataset_source = (
-        loso.get("dataset_source")
-        or backtest.get("dataset_source")
-        or bench.get("dataset_source")
-        or nightly.get("dataset_source")
+    dataset_version = loso.get("dataset_version") or "unknown"
+    artifacts = (loso, backtest, bench, nightly)
+    artifact_versions = sorted(
+        {str(item["dataset_version"]).strip() for item in artifacts if item.get("dataset_version")}
     )
-    source_key = str(dataset_source).strip().lower() if dataset_source else ""
+    artifact_sources = sorted(
+        {
+            str(item["dataset_source"]).strip().lower()
+            for item in artifacts
+            if item.get("dataset_source")
+        }
+    )
+    dataset_source = artifact_sources[0] if artifact_sources else None
+    source_key = dataset_source or ""
     if source_key == "live":
         source_label = "live pilot"
         scope_note = (
@@ -108,6 +114,15 @@ def build_eval_report(reports_dir: str | Path) -> str:
                  "`docs/reports/*.json`")
     lines.append("")
     lines.append(scope_note)
+    if len(artifact_versions) > 1 or len(artifact_sources) > 1:
+        versions_text = ", ".join(f"`{value}`" for value in artifact_versions) or "n/a"
+        sources_text = ", ".join(f"`{value}`" for value in artifact_sources) or "n/a"
+        lines.append("")
+        lines.append(
+            "> **Consistency warning.** Report artifacts come from different datasets: "
+            f"dataset versions {versions_text}; sources {sources_text}. Re-run all report "
+            "commands on one dataset version before quoting these numbers."
+        )
     lines.append("")
 
     lines.append("## 1. Resume metrics / scorecard")
@@ -377,7 +392,7 @@ def build_eval_report(reports_dir: str | Path) -> str:
     lines.append("")
     lines.append(f"Nightly run `{nightly.get('correlation_id')}` on `{nightly.get('run_date')}` "
                  f"evaluates, backtests and retrains `{fc_version}` from dataset "
-                 f"`{nightly.get('dataset_version')}`. Models upload to S3 under "
+                 f"`{nightly.get('dataset_version') or 'unknown'}`. Models upload to S3 under "
                  f"`models/{fc_version}/`; metrics are written with conditional puts "
                  "(`attribute_not_exists(PK) AND attribute_not_exists(SK)`), so reruns add no "
                  "duplicates.")

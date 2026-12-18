@@ -16,6 +16,7 @@ from jobs.nightly import (
     collect_eval_metrics,
     dataset_version_from_dir,
     download_dataset_from_s3,
+    resolve_dataset_version,
     run_aws_nightly,
     run_local_nightly,
     settings_from_env,
@@ -205,6 +206,19 @@ def test_dataset_version_from_dir_reads_manifest(tmp_path):
     assert dataset_version_from_dir(tmp_path) is None
 
 
+def test_resolve_dataset_version_prefers_cli_then_local_manifest_then_env(tmp_path):
+    dataset_dir = tmp_path / "dataset_version=v9.9.9"
+    dataset_dir.mkdir()
+    assert resolve_dataset_version("local", "v-cli", dataset_dir, "v-env") == "v-cli"
+    assert resolve_dataset_version("local", None, dataset_dir, "v-env") == "v9.9.9"
+    (dataset_dir / "manifest.json").write_text(
+        json.dumps({"dataset_version": "v8.8.8", "source": "live"}), encoding="utf-8"
+    )
+    assert resolve_dataset_version("local", None, dataset_dir, "v-env") == "v8.8.8"
+    assert resolve_dataset_version("aws", None, dataset_dir, "v-env") == "v-env"
+    assert resolve_dataset_version("aws", "v-cli", dataset_dir, "v-env") == "v-cli"
+
+
 def test_settings_from_env(monkeypatch):
     monkeypatch.setenv("DATASET_VERSION", "v2.0.0")
     monkeypatch.setenv("DATASET_BUCKET", "raw-bucket")
@@ -255,6 +269,7 @@ def test_local_nightly_end_to_end(city, tmp_path):
     payload = json.loads(metrics_out.read_text(encoding="utf-8"))
     assert payload["run_date"] == RUN_DATE
     assert payload["dataset_version"] == "v-nightly"
+    assert payload["dataset_source"] == "synthetic"
     assert payload["correlation_id"] == "nightly-test"
     assert payload["metrics"]["forecast_mae"]["unit"] == "ug/m3"
     pks = {item["PK"] for item in payload["eval_items"]}

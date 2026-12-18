@@ -89,6 +89,19 @@ def dataset_version_from_dir(dataset_dir: str | Path) -> str | None:
     return None
 
 
+def resolve_dataset_version(
+    mode: str, cli_version: str | None, dataset_dir: str | Path, env_version: str
+) -> str:
+    """Pick the dataset version: CLI flag, then local manifest or folder name, then env."""
+    if cli_version:
+        return cli_version
+    if mode == "local":
+        found = dataset_version_from_dir(dataset_dir)
+        if found:
+            return found
+    return env_version
+
+
 def collect_eval_metrics(
     calibration_payload: dict[str, Any],
     backtest_report: dict[str, Any],
@@ -505,10 +518,8 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     city = CityConfig.load(args.city_config)
     base = settings_from_env()
-    dataset_version = (
-        args.dataset_version
-        or dataset_version_from_dir(args.dataset_dir)
-        or base.dataset_version
+    dataset_version = resolve_dataset_version(
+        args.mode, args.dataset_version, args.dataset_dir, base.dataset_version
     )
     correlation_id = (
         args.correlation_id

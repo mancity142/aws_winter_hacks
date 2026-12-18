@@ -51,26 +51,67 @@ def test_report_numbers_match_artifacts():
     assert nightly["correlation_id"] in report
 
 
-def test_report_scope_note_follows_artifact_source(tmp_path):
-    for name in (
-        "loso_calibration.json",
-        "forecast_backtest.json",
-        "spatial_benchmark.json",
-        "nightly_metrics.json",
-    ):
+ARTIFACT_NAMES = (
+    "loso_calibration.json",
+    "forecast_backtest.json",
+    "spatial_benchmark.json",
+    "nightly_metrics.json",
+)
+
+
+def _copy_artifacts(tmp_path, version=None, source=None, drop_version=False, drop_source=False):
+    for name in ARTIFACT_NAMES:
         payload = json.loads((REPORTS_DIR / name).read_text(encoding="utf-8"))
-        if name == "loso_calibration.json":
-            payload["dataset_source"] = "live"
-            payload["dataset_version"] = "v9.9.9"
-        if name == "nightly_metrics.json":
-            payload["dataset_version"] = "v9.9.9"
+        if version is not None:
+            payload["dataset_version"] = version
+        if source is not None:
+            payload["dataset_source"] = source
+        if drop_version:
+            payload.pop("dataset_version", None)
+        if drop_source:
+            payload.pop("dataset_source", None)
         (tmp_path / name).write_text(json.dumps(payload), encoding="utf-8")
+
+
+def test_report_scope_note_follows_artifact_source(tmp_path):
+    _copy_artifacts(tmp_path, version="v9.9.9", source="live")
     report = build_eval_report(tmp_path)
     assert "live Delhi NCR pilot dataset `v9.9.9`" in report
     assert "Measured (live pilot, v9.9.9)" in report
     assert "from dataset `v9.9.9`" in report
     assert "--source live" in report
     assert "synthetic" not in report.lower()
+    assert "Consistency warning" not in report
+
+
+def test_report_scope_note_for_synthetic_artifacts(tmp_path):
+    _copy_artifacts(tmp_path, version="v-syn", source="synthetic")
+    report = build_eval_report(tmp_path)
+    assert "deterministic offline synthetic Delhi NCR pilot dataset" in report
+    assert "Measured (synthetic pilot, v-syn)" in report
+    assert "--source synthetic" in report
+    assert "Consistency warning" not in report
+
+
+def test_report_handles_missing_source_and_version(tmp_path):
+    _copy_artifacts(tmp_path, drop_version=True, drop_source=True)
+    report = build_eval_report(tmp_path)
+    assert "dataset source is not recorded in the report artifacts" in report
+    assert "Measured (pilot, unknown)" in report
+    assert "Consistency warning" not in report
+
+
+def test_report_warns_when_artifacts_use_different_datasets(tmp_path):
+    _copy_artifacts(tmp_path, version="v9.9.9", source="live")
+    nightly_path = tmp_path / "nightly_metrics.json"
+    nightly = json.loads(nightly_path.read_text(encoding="utf-8"))
+    nightly["dataset_version"] = "v8.8.8"
+    nightly["dataset_source"] = "synthetic"
+    nightly_path.write_text(json.dumps(nightly), encoding="utf-8")
+    report = build_eval_report(tmp_path)
+    assert "Consistency warning" in report
+    assert "`v8.8.8`" in report and "`v9.9.9`" in report
+    assert "`live`" in report and "`synthetic`" in report
 
 
 def test_report_raises_on_missing_artifact(tmp_path):
