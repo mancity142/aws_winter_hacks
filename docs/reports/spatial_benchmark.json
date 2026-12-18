@@ -1,54 +1,54 @@
 {
   "schema_version": "1.0",
-  "dataset_version": "v1.0.1",
+  "dataset_version": "v1.0.2",
   "model_version": "est-0.4.0",
   "config": {
     "step_hours": 6,
     "max_age_min": 240,
-    "samples": 1464,
-    "stations": 8,
+    "samples": 1948,
+    "stations": 10,
     "metric": "error = predicted - observed at the held-out station"
   },
   "methods": {
     "nearest_station": {
-      "n": 1464,
-      "mae": 42.11,
-      "rmse": 63.99,
-      "bias": 1.6,
+      "n": 1948,
+      "mae": 39.93,
+      "rmse": 61.49,
+      "bias": 6.44,
       "mean_latency_ms": 0.0004,
-      "p95_latency_ms": 0.0006
+      "p95_latency_ms": 0.0004
     },
     "idw_time_aligned": {
-      "n": 1464,
-      "mae": 35.37,
-      "rmse": 51.74,
-      "bias": 2.98,
-      "mean_latency_ms": 0.1624,
-      "p95_latency_ms": 0.2895
+      "n": 1948,
+      "mae": 32.81,
+      "rmse": 49.59,
+      "bias": 5.94,
+      "mean_latency_ms": 0.1692,
+      "p95_latency_ms": 0.2761
     },
     "ordinary_kriging": {
-      "n": 1464,
-      "mae": 35.53,
-      "rmse": 51.55,
-      "bias": 1.07,
-      "mean_latency_ms": 0.5554,
-      "p95_latency_ms": 0.8485
+      "n": 1948,
+      "mae": 32.52,
+      "rmse": 49.15,
+      "bias": 2.92,
+      "mean_latency_ms": 0.5427,
+      "p95_latency_ms": 0.6018
     },
     "gaussian_process": {
-      "n": 1464,
-      "mae": 37.3,
-      "rmse": 54.3,
-      "bias": 2.66,
-      "mean_latency_ms": 0.5709,
-      "p95_latency_ms": 0.8685
+      "n": 1948,
+      "mae": 33.52,
+      "rmse": 50.49,
+      "bias": 4.32,
+      "mean_latency_ms": 0.5713,
+      "p95_latency_ms": 0.6219
     }
   },
   "comparison": {
-    "idw_vs_kriging_mae_delta_pct": 0.45,
-    "idw_vs_gp_mae_delta_pct": 5.46,
-    "idw_vs_nearest_mae_delta_pct": 19.06,
-    "ordinary_kriging_latency_vs_idw_ratio": 3.4,
-    "gaussian_process_latency_vs_idw_ratio": 3.5,
+    "idw_vs_kriging_mae_delta_pct": -0.88,
+    "idw_vs_gp_mae_delta_pct": 2.16,
+    "idw_vs_nearest_mae_delta_pct": 21.7,
+    "ordinary_kriging_latency_vs_idw_ratio": 3.2,
+    "gaussian_process_latency_vs_idw_ratio": 3.4,
     "note": "delta_pct = 100 * (other_mae - idw_mae) / idw_mae; positive means the other method has higher error than IDW"
   },
   "tradeoff_summary": "Time-aligned IDW is the serving estimator because it is the fastest and stays within a small accuracy margin of Kriging and the Gaussian Process.",
