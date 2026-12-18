@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clear-air-window.example/contracts/forecast.schema.json",
+  "title": "Forecast",
+  "description": "Quantile PM2.5 forecast produced by Member B (forecast Lambda). One object per ground, issue time and target time. p10 <= p50 <= p90.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ground_id",
+    "issued_at",
+    "target_ts",
+    "p10",
+    "p50",
+    "p90",
+    "model_version",
+    "correlation_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "ground_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Time the forecast was issued (UTC, ISO 8601)."
+    },
+    "target_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Validity time of the forecast (UTC, ISO 8601)."
+    },
+    "p10": {
+      "type": "number",
+      "minimum": 0,
+      "description": "10th percentile PM2.5 forecast in ug/m3."
+    },
+    "p50": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Median PM2.5 forecast in ug/m3."
+    },
+    "p90": {
+      "type": "number",
+      "minimum": 0,
+      "description": "90th percentile PM2.5 forecast in ug/m3."
+    },
+    "model_version": {
+      "type": "string",
+      "pattern": "^fc-[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
