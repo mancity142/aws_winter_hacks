@@ -31,3 +31,7 @@ extend-exclude = [".venv", "data", "models", "artifacts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# The evaluation report renders markdown tables and CLI commands with long lines.
+"airwindow_ml/report.py" = ["E501"]
