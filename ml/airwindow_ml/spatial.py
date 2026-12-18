@@ -38,9 +38,9 @@ class SpatialParams:
     max_age_min: int = 240
     stale_after_min: int = 30
     index_lookback_min: int = 120
-    sigma_age: float = 20.0
-    sigma_dist: float = 22.0
-    floor_sigma: float = 4.0
+    sigma_age: float = 6.0
+    sigma_dist: float = 0.8
+    floor_sigma: float = 10.0
     z80: float = 1.2815515655446004
     align: bool = True
     min_contributors: int = 1
