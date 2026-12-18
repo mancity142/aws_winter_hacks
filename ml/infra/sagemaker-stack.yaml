@@ -1,0 +1,72 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Clear Air Window Member B stretch stack: SageMaker AI execution role for the
+  managed quantile forecaster training job. The training job itself is submitted
+  with ml/scripts/run_sagemaker_training.py using the Member B image URI.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, prod]
+  DatasetBucket:
+    Type: String
+    Description: S3 bucket holding raw datasets (dataset_version=<v>/...)
+  ModelsBucket:
+    Type: String
+    Description: S3 bucket for model artifacts (models/<version>/...)
+  TrainingImageUri:
+    Type: String
+    Default: ""
+    Description: ECR image URI built from ml/Dockerfile (shown in the output for convenience)
+
+Resources:
+  SageMakerExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "airwindow-sagemaker-${Environment}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: sagemaker.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly
+      Policies:
+        - PolicyName: sagemaker-training-data
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:GetObject, s3:ListBucket]
+                Resource:
+                  - !Sub "arn:aws:s3:::${DatasetBucket}"
+                  - !Sub "arn:aws:s3:::${DatasetBucket}/raw/datasets/*"
+              - Effect: Allow
+                Action: [s3:ListBucket, s3:GetObject, s3:PutObject]
+                Resource:
+                  - !Sub "arn:aws:s3:::${ModelsBucket}"
+                  - !Sub "arn:aws:s3:::${ModelsBucket}/models/*"
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/sagemaker/*"
+        - PolicyName: sagemaker-job-access
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [sagemaker:AddTags]
+                Resource: !Sub "arn:aws:sagemaker:${AWS::Region}:${AWS::AccountId}:training-job/*"
+
+Outputs:
+  SageMakerExecutionRoleArn:
+    Value: !GetAtt SageMakerExecutionRole.Arn
+    Description: Pass as SAGEMAKER_ROLE_ARN to run_sagemaker_training.py
+  TrainingImageUri:
+    Value: !Ref TrainingImageUri
+    Description: Image URI for NIGHTLY_IMAGE_URI (built from ml/Dockerfile)
