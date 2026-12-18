@@ -2,10 +2,57 @@
 
 from __future__ import annotations
 
+import json
+import urllib.error
+
 import pandas as pd
 import pytest
 
-from airwindow_ml.sources import OpenAQClient, OpenMeteoClient, SourceError
+import airwindow_ml.sources as sources
+from airwindow_ml.sources import OpenAQClient, OpenMeteoClient, SourceError, http_get_json
+
+
+def test_http_get_json_retries_timeout_and_rate_limit(monkeypatch):
+    calls = []
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self):
+            return json.dumps({"ok": True}).encode("utf-8")
+
+    def fake_urlopen(request, timeout=30.0):
+        calls.append(request.full_url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(request.full_url, 408, "timeout", None, None)
+        if len(calls) == 2:
+            raise urllib.error.HTTPError(request.full_url, 429, "rate limit", None, None)
+        return FakeResponse()
+
+    monkeypatch.setattr(sources.urllib.request, "urlopen", fake_urlopen)
+    sleeps = []
+    assert http_get_json("https://example.test/x", sleep_fn=sleeps.append) == {"ok": True}
+    assert len(calls) == 3
+    assert sleeps == [2.0, 4.0]
+
+
+def test_http_get_json_does_not_retry_client_errors(monkeypatch):
+    calls = []
+
+    def fake_urlopen(request, timeout=30.0):
+        calls.append(request.full_url)
+        raise urllib.error.HTTPError(request.full_url, 422, "bad request", None, None)
+
+    monkeypatch.setattr(sources.urllib.request, "urlopen", fake_urlopen)
+    sleeps = []
+    with pytest.raises(SourceError, match="HTTP 422"):
+        http_get_json("https://example.test/x", sleep_fn=sleeps.append)
+    assert len(calls) == 1
+    assert sleeps == []
 
 
 def test_openaq_find_pm25_locations_filters_sensors():

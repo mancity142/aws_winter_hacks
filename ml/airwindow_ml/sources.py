@@ -32,7 +32,7 @@ def http_get_json(
     retries: int = 3,
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
-    """GET a JSON document with simple retries for rate limits and server errors."""
+    """GET a JSON document with simple retries for rate limits, timeouts and server errors."""
     query = f"?{urllib.parse.urlencode(params)}" if params else ""
     request = urllib.request.Request(
         url + query,
@@ -49,7 +49,7 @@ def http_get_json(
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             last_error = exc
-            if exc.code not in (429, 500, 502, 503, 504):
+            if exc.code not in (408, 429, 500, 502, 503, 504):
                 raise SourceError(f"GET {url} failed with HTTP {exc.code}") from exc
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             last_error = exc
