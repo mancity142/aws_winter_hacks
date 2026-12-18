@@ -2,96 +2,96 @@
   "run_date": "2026-12-18",
   "model_version": "fc-0.3.0",
   "estimate_model_version": "est-0.4.0",
-  "dataset_version": "v1.0.1",
+  "dataset_version": "v1.0.2",
   "dataset_source": "live",
-  "correlation_id": "nightly-v1.0.1",
+  "correlation_id": "nightly-v1.0.2",
   "metrics": {
     "loso_mae": {
-      "value": 40.25,
+      "value": 32.64,
       "unit": "ug/m3"
     },
     "loso_mae_nearest_baseline": {
-      "value": 47.04,
+      "value": 39.29,
       "unit": "ug/m3"
     },
     "loso_mae_skill_vs_nearest_pct": {
-      "value": 14.44,
+      "value": 16.93,
       "unit": "percent"
     },
     "loso_coverage80_holdout": {
-      "value": 0.7465,
+      "value": 0.8186,
       "unit": "ratio"
     },
     "loso_coverage80_in_sample": {
-      "value": 0.8,
+      "value": 0.7999,
       "unit": "ratio"
     },
     "loso_mean_interval_width": {
-      "value": 119.03,
+      "value": 107.64,
       "unit": "ug/m3"
     },
     "calibration_q80": {
-      "value": 1.0431,
+      "value": 1.1086,
       "unit": "multiplier"
     },
     "trust_high_mae": {
-      "value": 23.77,
+      "value": 21.83,
       "unit": "ug/m3"
     },
     "trust_medium_mae": {
-      "value": 36.27,
+      "value": 31.1,
       "unit": "ug/m3"
     },
     "trust_low_mae": {
-      "value": 56.58,
+      "value": 45.06,
       "unit": "ug/m3"
     },
     "ablation_time_alignment_mae_delta_pct": {
-      "value": 0.05,
+      "value": 0.0,
       "unit": "percent"
     },
     "forecast_mae": {
-      "value": 29.42,
+      "value": 31.18,
       "unit": "ug/m3"
     },
     "forecast_pinball": {
-      "value": 9.899,
+      "value": 10.856,
       "unit": "pinball"
     },
     "forecast_coverage80": {
-      "value": 0.6875,
+      "value": 0.6146,
       "unit": "ratio"
     },
     "forecast_persistence_mae": {
-      "value": 47.63,
+      "value": 56.9,
       "unit": "ug/m3"
     },
     "forecast_climatology_mae": {
-      "value": 42.72,
+      "value": 40.67,
       "unit": "ug/m3"
     },
     "forecast_cams_mae": {
-      "value": 50.11,
+      "value": 61.33,
       "unit": "ug/m3"
     },
     "forecast_mae_skill_vs_persistence_pct": {
-      "value": 38.23,
+      "value": 45.2,
       "unit": "percent"
     },
     "forecast_mae_skill_vs_climatology_pct": {
-      "value": 31.13,
+      "value": 23.33,
       "unit": "percent"
     },
     "forecast_mae_skill_vs_cams_pct": {
-      "value": 41.29,
+      "value": 49.16,
       "unit": "percent"
     },
     "forecast_pinball_skill_vs_persistence_pct": {
-      "value": 58.44,
+      "value": 61.84,
       "unit": "percent"
     },
     "forecast_pinball_skill_vs_cams_pct": {
-      "value": 60.49,
+      "value": 64.6,
       "unit": "percent"
     },
     "forecast_training_rows": {
@@ -110,10 +110,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "loso_mae",
-      "value": 40.25,
+      "value": 32.64,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -121,10 +121,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "loso_mae_nearest_baseline",
-      "value": 47.04,
+      "value": 39.29,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -132,10 +132,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "loso_mae_skill_vs_nearest_pct",
-      "value": 14.44,
+      "value": 16.93,
       "unit": "percent",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -143,10 +143,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "loso_coverage80_holdout",
-      "value": 0.7465,
+      "value": 0.8186,
       "unit": "ratio",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -154,10 +154,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "loso_coverage80_in_sample",
-      "value": 0.8,
+      "value": 0.7999,
       "unit": "ratio",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -165,10 +165,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "loso_mean_interval_width",
-      "value": 119.03,
+      "value": 107.64,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -176,10 +176,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "calibration_q80",
-      "value": 1.0431,
+      "value": 1.1086,
       "unit": "multiplier",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -187,10 +187,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "trust_high_mae",
-      "value": 23.77,
+      "value": 21.83,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -198,10 +198,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "trust_medium_mae",
-      "value": 36.27,
+      "value": 31.1,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -209,10 +209,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "trust_low_mae",
-      "value": 56.58,
+      "value": 45.06,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -220,10 +220,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "ablation_time_alignment_mae_delta_pct",
-      "value": 0.05,
+      "value": 0.0,
       "unit": "percent",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -231,10 +231,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_mae",
-      "value": 29.42,
+      "value": 31.18,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -242,10 +242,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_pinball",
-      "value": 9.899,
+      "value": 10.856,
       "unit": "pinball",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -253,10 +253,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_coverage80",
-      "value": 0.6875,
+      "value": 0.6146,
       "unit": "ratio",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -264,10 +264,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_persistence_mae",
-      "value": 47.63,
+      "value": 56.9,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -275,10 +275,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_climatology_mae",
-      "value": 42.72,
+      "value": 40.67,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -286,10 +286,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_cams_mae",
-      "value": 50.11,
+      "value": 61.33,
       "unit": "ug/m3",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -297,10 +297,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_mae_skill_vs_persistence_pct",
-      "value": 38.23,
+      "value": 45.2,
       "unit": "percent",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -308,10 +308,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_mae_skill_vs_climatology_pct",
-      "value": 31.13,
+      "value": 23.33,
       "unit": "percent",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -319,10 +319,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_mae_skill_vs_cams_pct",
-      "value": 41.29,
+      "value": 49.16,
       "unit": "percent",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -330,10 +330,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_pinball_skill_vs_persistence_pct",
-      "value": 58.44,
+      "value": 61.84,
       "unit": "percent",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -341,10 +341,10 @@
       "model_version": "fc-0.3.0",
       "date": "2026-12-18",
       "name": "forecast_pinball_skill_vs_cams_pct",
-      "value": 60.49,
+      "value": 64.6,
       "unit": "percent",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -354,8 +354,8 @@
       "name": "forecast_training_rows",
       "value": 245430.0,
       "unit": "rows",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     },
     {
       "PK": "EVAL#fc-0.3.0",
@@ -365,8 +365,8 @@
       "name": "forecast_backtest_predictions",
       "value": 576.0,
       "unit": "rows",
-      "dataset_version": "v1.0.1",
-      "correlation_id": "nightly-v1.0.1"
+      "dataset_version": "v1.0.2",
+      "correlation_id": "nightly-v1.0.2"
     }
   ],
   "model_metadata": {
@@ -417,7 +417,7 @@
     ],
     "model_version": "fc-0.3.0",
     "trained_until": "2026-12-18T11:00:00Z",
-    "dataset_version": "v1.0.1",
+    "dataset_version": "v1.0.2",
     "model_files": {
       "0.1": "model_q010.txt",
       "0.5": "model_q050.txt",
