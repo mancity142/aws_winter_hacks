@@ -14,6 +14,7 @@ from jobs.nightly import (
     NightlySettings,
     build_eval_items,
     collect_eval_metrics,
+    dataset_version_from_dir,
     download_dataset_from_s3,
     run_aws_nightly,
     run_local_nightly,
@@ -191,6 +192,17 @@ def test_s3_download_and_model_upload_with_fakes(tmp_path, city):
 
     with pytest.raises(FileNotFoundError):
         download_dataset_from_s3(fake, "datasets", "raw/datasets", "v9.9.9", tmp_path / "x")
+
+
+def test_dataset_version_from_dir_reads_manifest(tmp_path):
+    dataset_dir = tmp_path / "dataset_version=v9.9.9"
+    dataset_dir.mkdir()
+    assert dataset_version_from_dir(dataset_dir) == "v9.9.9"
+    (dataset_dir / "manifest.json").write_text(
+        json.dumps({"dataset_version": "v8.8.8", "source": "live"}), encoding="utf-8"
+    )
+    assert dataset_version_from_dir(dataset_dir) == "v8.8.8"
+    assert dataset_version_from_dir(tmp_path) is None
 
 
 def test_settings_from_env(monkeypatch):
