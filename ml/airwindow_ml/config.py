@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ML_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = ML_ROOT.parent
 CONFIG_DIR = ML_ROOT / "configs"
 DEFAULT_CITY_CONFIG = CONFIG_DIR / "pilot_city.json"
 
