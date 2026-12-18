@@ -1,0 +1,208 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Clear Air Window Member B nightly MLOps stack: ECR repository, ECS Fargate task
+  definition, EventBridge schedule (01:00 IST), IAM roles, CloudWatch log group and
+  a dead-letter queue. Deploy separately or nest it in Member A's root stack.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, prod]
+  ImageUri:
+    Type: String
+    Description: ECR image URI built from ml/Dockerfile
+  DatasetBucket:
+    Type: String
+    Description: S3 bucket holding raw datasets (dataset_version=<v>/...)
+  DatasetVersion:
+    Type: String
+    Default: v1.0.0
+  ModelsBucket:
+    Type: String
+    Description: S3 bucket for model artifacts
+  DataTableName:
+    Type: String
+    Default: AirWindow
+  ScheduleExpression:
+    Type: String
+    Default: "cron(30 19 * * ? *)"
+    Description: EventBridge cron in UTC (19:30 UTC = 01:00 IST)
+  SubnetId:
+    Type: String
+    Description: Subnet in the default VPC for the Fargate task
+  SecurityGroupId:
+    Type: String
+    Description: Security group allowing outbound HTTPS for the Fargate task
+
+Resources:
+  NightlyRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Sub "airwindow-nightly-${Environment}"
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {"rules":[{"rulePriority":1,"description":"Keep last 10 images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}
+
+  NightlyLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/ecs/airwindow-nightly-${Environment}"
+      RetentionInDays: 14
+
+  NightlyDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "airwindow-nightly-dlq-${Environment}"
+      MessageRetentionPeriod: 1209600
+
+  NightlyCluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: !Sub "airwindow-nightly-${Environment}"
+
+  TaskExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "airwindow-nightly-exec-${Environment}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+
+  TaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "airwindow-nightly-task-${Environment}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: nightly-data-access
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:GetObject, s3:ListBucket]
+                Resource:
+                  - !Sub "arn:aws:s3:::${DatasetBucket}"
+                  - !Sub "arn:aws:s3:::${DatasetBucket}/raw/datasets/*"
+              - Effect: Allow
+                Action: [s3:ListBucket, s3:GetObject, s3:PutObject]
+                Resource:
+                  - !Sub "arn:aws:s3:::${ModelsBucket}"
+                  - !Sub "arn:aws:s3:::${ModelsBucket}/models/*"
+              - Effect: Allow
+                Action: [dynamodb:PutItem, dynamodb:Query, dynamodb:GetItem]
+                Resource: !Sub "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${DataTableName}"
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${NightlyLogGroup.Arn}:*"
+
+  NightlyTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub "airwindow-nightly-${Environment}"
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: "1024"
+      Memory: "2048"
+      ExecutionRoleArn: !GetAtt TaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt TaskRole.Arn
+      ContainerDefinitions:
+        - Name: nightly
+          Image: !Ref ImageUri
+          Essential: true
+          Command: ["python", "-m", "jobs.nightly", "--mode", "aws"]
+          Environment:
+            - Name: NIGHTLY_MODE
+              Value: aws
+            - Name: DATASET_BUCKET
+              Value: !Ref DatasetBucket
+            - Name: DATASET_VERSION
+              Value: !Ref DatasetVersion
+            - Name: MODELS_BUCKET
+              Value: !Ref ModelsBucket
+            - Name: DYNAMO_TABLE
+              Value: !Ref DataTableName
+            - Name: AWS_REGION
+              Value: !Ref AWS::Region
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref NightlyLogGroup
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: nightly
+
+  EventsRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "airwindow-nightly-events-${Environment}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: run-nightly-task
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ecs:RunTask
+                Resource: !Ref NightlyTaskDefinition
+              - Effect: Allow
+                Action: iam:PassRole
+                Resource:
+                  - !GetAtt TaskExecutionRole.Arn
+                  - !GetAtt TaskRole.Arn
+
+  NightlySchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "airwindow-nightly-schedule-${Environment}"
+      Description: Nightly evaluation and retraining for Clear Air Window
+      ScheduleExpression: !Ref ScheduleExpression
+      State: ENABLED
+      Targets:
+        - Id: nightly-fargate-task
+          Arn: !GetAtt NightlyCluster.Arn
+          RoleArn: !GetAtt EventsRole.Arn
+          EcsParameters:
+            TaskDefinitionArn: !Ref NightlyTaskDefinition
+            LaunchType: FARGATE
+            NetworkConfiguration:
+              AwsVpcConfiguration:
+                AssignPublicIp: ENABLED
+                Subnets:
+                  - !Ref SubnetId
+                SecurityGroups:
+                  - !Ref SecurityGroupId
+          RetryPolicy:
+            MaximumEventAgeInSeconds: 3600
+            MaximumRetryAttempts: 2
+          DeadLetterConfig:
+            Arn: !GetAtt NightlyDLQ.Arn
+
+Outputs:
+  RepositoryUri:
+    Value: !GetAtt NightlyRepository.RepositoryUri
+  ClusterName:
+    Value: !Ref NightlyCluster
+  ScheduleRuleName:
+    Value: !Ref NightlySchedule
+  DeadLetterQueueUrl:
+    Value: !Ref NightlyDLQ
