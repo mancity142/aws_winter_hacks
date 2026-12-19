@@ -33,6 +33,12 @@ from airwindow_ml.loso import load_calibration_file
 from airwindow_ml.qc import annotate_readings
 from airwindow_ml.spatial import Calibration
 
+# Custom SageMaker containers get no SM_CHANNEL_* / SM_*_DIR env vars, so the
+# launcher mounts the channels and outputs at these fixed paths.
+SAGEMAKER_INPUT_DIR = Path("/opt/ml/input/data")
+SAGEMAKER_MODEL_DIR = Path("/opt/ml/model")
+SAGEMAKER_OUTPUT_DIR = Path("/opt/ml/output/data")
+
 
 def _calibration_from_dir(directory: str | Path | None) -> tuple[Calibration, str | None]:
     if not directory:
@@ -119,6 +125,8 @@ def _calibration_arg(value: str | None) -> str | None:
     if value:
         return value
     channel = os.environ.get("SM_CHANNEL_CALIBRATION")
+    if not channel and (SAGEMAKER_INPUT_DIR / "calibration").is_dir():
+        channel = str(SAGEMAKER_INPUT_DIR / "calibration")
     if not channel:
         return None
     directory = Path(channel)
@@ -134,16 +142,28 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--dataset-dir",
         default=os.environ.get("SM_CHANNEL_TRAIN")
-        or str(ML_ROOT / "data" / "dataset_version=v1.0.0"),
+        or (
+            str(SAGEMAKER_INPUT_DIR / "train")
+            if (SAGEMAKER_INPUT_DIR / "train").is_dir()
+            else str(ML_ROOT / "data" / "dataset_version=v1.0.0")
+        ),
     )
     parser.add_argument("--dataset-version", default=None)
     parser.add_argument("--calibration-file", default=None)
     parser.add_argument(
         "--model-dir",
         default=os.environ.get("SM_MODEL_DIR")
-        or str(ML_ROOT / "models" / FORECAST_MODEL_VERSION),
+        or (
+            str(SAGEMAKER_MODEL_DIR)
+            if SAGEMAKER_MODEL_DIR.is_dir()
+            else str(ML_ROOT / "models" / FORECAST_MODEL_VERSION)
+        ),
     )
-    parser.add_argument("--metrics-dir", default=os.environ.get("SM_OUTPUT_DATA_DIR"))
+    parser.add_argument(
+        "--metrics-dir",
+        default=os.environ.get("SM_OUTPUT_DATA_DIR")
+        or (str(SAGEMAKER_OUTPUT_DIR) if SAGEMAKER_OUTPUT_DIR.is_dir() else None),
+    )
     parser.add_argument("--model-version", default=FORECAST_MODEL_VERSION)
     parser.add_argument("--rounds", type=int, default=150)
     parser.add_argument("--backtest-origins", type=int, default=0)
