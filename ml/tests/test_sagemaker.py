@@ -281,6 +281,37 @@ def test_train_cli_env_defaults(monkeypatch, tmp_path):
     assert train_job._calibration_arg(None) == str(calibration_path)
 
 
+def test_train_cli_mounted_channel_defaults(monkeypatch, tmp_path):
+    input_root = tmp_path / "input"
+    dataset_dir = input_root / "train"
+    calibration_dir = input_root / "calibration"
+    dataset_dir.mkdir(parents=True)
+    calibration_dir.mkdir()
+    calibration_path = calibration_dir / "calibration.json"
+    calibration_path.write_text(
+        '{"calibration": {"q80": 0.5}, "dataset_version": "v1.0.2"}', encoding="utf-8"
+    )
+    model_dir = tmp_path / "model"
+    model_dir.mkdir()
+    output_dir = tmp_path / "output"
+    output_dir.mkdir()
+    for name in (
+        "SM_CHANNEL_TRAIN",
+        "SM_CHANNEL_CALIBRATION",
+        "SM_MODEL_DIR",
+        "SM_OUTPUT_DATA_DIR",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(train_job, "SAGEMAKER_INPUT_DIR", input_root)
+    monkeypatch.setattr(train_job, "SAGEMAKER_MODEL_DIR", model_dir)
+    monkeypatch.setattr(train_job, "SAGEMAKER_OUTPUT_DIR", output_dir)
+    args = train_job._parse_args([])
+    assert args.dataset_dir == str(dataset_dir)
+    assert args.model_dir == str(model_dir)
+    assert args.metrics_dir == str(output_dir)
+    assert train_job._calibration_arg(None) == str(calibration_path)
+
+
 def test_launcher_dry_run_prints_request():
     script = (
         Path(__file__).resolve().parents[1] / "scripts" / "run_sagemaker_training.py"
@@ -333,3 +364,20 @@ def test_sagemaker_stack_template_and_dockerfile():
     assert "python -m jobs.train" in dockerfile
     assert "/opt/ml/model" in dockerfile
     assert "chown -R nightly:nightly /opt/ml" in dockerfile
+    assert "ENTRYPOINT [\"python\", \"/app/entrypoint.py\"]" in dockerfile
+    assert "USER nightly" not in dockerfile
+
+
+def test_container_entrypoint_runs_command():
+    script = Path(__file__).resolve().parents[1] / "entrypoint.py"
+    completed = subprocess.run(
+        [sys.executable, str(script), sys.executable, "-c", "print('entrypoint-ok')"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert completed.stdout.strip() == "entrypoint-ok"
+    missing = subprocess.run(
+        [sys.executable, str(script)], capture_output=True, text=True, check=False
+    )
+    assert missing.returncode == 2
