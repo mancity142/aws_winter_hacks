@@ -26,12 +26,16 @@ COPY airwindow_ml ./airwindow_ml
 COPY jobs ./jobs
 COPY lambdas ./lambdas
 COPY configs ./configs
+COPY entrypoint.py ./
 RUN pip install --no-cache-dir --no-deps .
 
-# Drop privileges for the task. /opt/ml paths satisfy SageMaker training mounts.
+# The container starts as root, fixes ownership of the SageMaker mounts and then
+# drops to the unprivileged nightly user (see entrypoint.py). SageMaker overrides
+# the entrypoint with "python -m jobs.train" and keeps root so it can write to the
+# root-owned /opt/ml/model mount.
 RUN useradd --create-home --uid 10001 nightly \
     && mkdir -p /opt/ml/input/data /opt/ml/model /opt/ml/output/data \
     && chown -R nightly:nightly /opt/ml
-USER nightly
+ENTRYPOINT ["python", "/app/entrypoint.py"]
 
 CMD ["python", "-m", "jobs.nightly", "--mode", "aws"]

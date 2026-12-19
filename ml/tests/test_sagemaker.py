@@ -364,3 +364,20 @@ def test_sagemaker_stack_template_and_dockerfile():
     assert "python -m jobs.train" in dockerfile
     assert "/opt/ml/model" in dockerfile
     assert "chown -R nightly:nightly /opt/ml" in dockerfile
+    assert "ENTRYPOINT [\"python\", \"/app/entrypoint.py\"]" in dockerfile
+    assert "USER nightly" not in dockerfile
+
+
+def test_container_entrypoint_runs_command():
+    script = Path(__file__).resolve().parents[1] / "entrypoint.py"
+    completed = subprocess.run(
+        [sys.executable, str(script), sys.executable, "-c", "print('entrypoint-ok')"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert completed.stdout.strip() == "entrypoint-ok"
+    missing = subprocess.run(
+        [sys.executable, str(script)], capture_output=True, text=True, check=False
+    )
+    assert missing.returncode == 2
