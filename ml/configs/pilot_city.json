@@ -1,0 +1,158 @@
+{
+  "city_id": "delhi",
+  "name": "Delhi NCR",
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utc_offset_hours": 5.5,
+  "cpcb_pm25_limit": 60.0,
+  "dataset_version": "v1.0.0",
+  "seed": 42,
+  "attribution": {
+    "openaq": "OpenAQ v3 open air quality data, CC BY 4.0",
+    "open-meteo": "Open-Meteo weather and CAMS air quality data, CC BY 4.0",
+    "cpcb": "CPCB feed via data.gov.in, Government Open Data License India"
+  },
+  "stations": [
+    {
+      "station_id": "DL-ITO",
+      "name": "ITO, New Delhi",
+      "lat": 28.6289,
+      "lon": 77.2405,
+      "source": "openaq",
+      "openaq_location_id": null,
+      "cpcb_station_code": "DL001"
+    },
+    {
+      "station_id": "DL-ANAND-VIHAR",
+      "name": "Anand Vihar, New Delhi",
+      "lat": 28.6469,
+      "lon": 77.316,
+      "source": "openaq",
+      "openaq_location_id": null,
+      "cpcb_station_code": "DL002"
+    },
+    {
+      "station_id": "DL-RK-PURAM",
+      "name": "R K Puram, New Delhi",
+      "lat": 28.564,
+      "lon": 77.187,
+      "source": "openaq",
+      "openaq_location_id": 17,
+      "cpcb_station_code": "DL003"
+    },
+    {
+      "station_id": "DL-DWARKA",
+      "name": "Dwarka Sector 8, New Delhi",
+      "lat": 28.5921,
+      "lon": 77.046,
+      "source": "openaq",
+      "openaq_location_id": 6931,
+      "cpcb_station_code": "DL004"
+    },
+    {
+      "station_id": "DL-ROHINI",
+      "name": "Rohini, New Delhi",
+      "lat": 28.7325,
+      "lon": 77.111,
+      "source": "openaq",
+      "openaq_location_id": null,
+      "cpcb_station_code": "DL005"
+    },
+    {
+      "station_id": "DL-SIRIFORT",
+      "name": "Sirifort, New Delhi",
+      "lat": 28.5504,
+      "lon": 77.224,
+      "source": "openaq",
+      "openaq_location_id": null,
+      "cpcb_station_code": "DL006"
+    },
+    {
+      "station_id": "DL-PUNJABI-BAGH",
+      "name": "Punjabi Bagh, New Delhi",
+      "lat": 28.67,
+      "lon": 77.165,
+      "source": "openaq",
+      "openaq_location_id": 50,
+      "cpcb_station_code": "DL007"
+    },
+    {
+      "station_id": "DL-OKHLA",
+      "name": "Okhla Phase 2, New Delhi",
+      "lat": 28.535,
+      "lon": 77.28,
+      "source": "openaq",
+      "openaq_location_id": null,
+      "cpcb_station_code": "DL008"
+    },
+    {
+      "station_id": "DL-WAZIRPUR",
+      "name": "Wazirpur, New Delhi",
+      "lat": 28.699,
+      "lon": 77.165,
+      "source": "openaq",
+      "openaq_location_id": null,
+      "cpcb_station_code": "DL009"
+    },
+    {
+      "station_id": "GUR-GURUGRAM",
+      "name": "Gurugram Sector 51",
+      "lat": 28.4595,
+      "lon": 77.0266,
+      "source": "openaq",
+      "openaq_location_id": 10825,
+      "cpcb_station_code": "HR001"
+    }
+  ],
+  "grounds": [
+    {
+      "ground_id": "g1",
+      "name": "Karnail Singh Stadium, New Delhi",
+      "lat": 28.636,
+      "lon": 77.219,
+      "session_min": 120,
+      "intensity": "moderate"
+    },
+    {
+      "ground_id": "g2",
+      "name": "Feroz Shah Kotla Ground, New Delhi",
+      "lat": 28.6368,
+      "lon": 77.241,
+      "session_min": 180,
+      "intensity": "high"
+    },
+    {
+      "ground_id": "g3",
+      "name": "Jamia Millia Cricket Ground, New Delhi",
+      "lat": 28.561,
+      "lon": 77.2795,
+      "session_min": 120,
+      "intensity": "moderate"
+    },
+    {
+      "ground_id": "g4",
+      "name": "Dwarka Sector 10 Sports Complex, New Delhi",
+      "lat": 28.581,
+      "lon": 77.057,
+      "session_min": 120,
+      "intensity": "moderate"
+    },
+    {
+      "ground_id": "g5",
+      "name": "Rohini Sports Complex, New Delhi",
+      "lat": 28.715,
+      "lon": 77.104,
+      "session_min": 90,
+      "intensity": "light"
+    },
+    {
+      "ground_id": "g6",
+      "name": "Tau Devi Lal Stadium, Gurugram",
+      "lat": 28.444,
+      "lon": 77.072,
+      "session_min": 120,
+      "intensity": "high"
+    }
+  ]
+}
